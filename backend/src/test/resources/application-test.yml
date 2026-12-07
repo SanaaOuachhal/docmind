@@ -1,0 +1,27 @@
+# Dedicated test database. remove-existing drops vector_store on this database only.
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/docmind_test}
+    username: ${SPRING_DATASOURCE_USERNAME:docmind}
+    password: ${SPRING_DATASOURCE_PASSWORD:docmind}
+  ai:
+    model:
+      chat: none
+      embedding: none
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: NONE
+        dimensions: 384
+        remove-existing-vector-store-table: true
+
+docmind:
+  mode: test
+  embedding-dimensions: 384
+  stream:
+    delay-ms: 0
+
+logging:
+  level:
+    org.springframework.ai: WARN
+    dev.sanaa.docmind: INFO

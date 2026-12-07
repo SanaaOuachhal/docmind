@@ -1,0 +1,78 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: docmind
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/docmind}
+    username: ${SPRING_DATASOURCE_USERNAME:docmind}
+    password: ${SPRING_DATASOURCE_PASSWORD:docmind}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  sql:
+    init:
+      mode: always
+  ai:
+    model:
+      chat: none
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${OPENAI_API_KEY:not-set}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 384
+        remove-existing-vector-store-table: false
+
+docmind:
+  mode: fallback
+  embedding-dimensions: 384
+  model-cache: ${DOCMIND_MODEL_CACHE:}
+  retrieval:
+    # 0 is the lowest threshold Spring AI accepts. Hybrid ranking reorders that pool.
+    top-k: 4
+    candidate-k: 16
+    similarity-threshold: 0.0
+  chunk:
+    max-chars: 700
+    overlap: 120
+  stream:
+    delay-ms: 16
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+info:
+  app:
+    name: DocMind
+    description: Retrieval-augmented document assistant
+    version: 0.1.0
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    dev.sanaa.docmind: INFO

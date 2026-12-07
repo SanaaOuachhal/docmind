@@ -1,0 +1,12 @@
+# Default no-key mode: local ONNX embeddings (all-MiniLM-L6-v2, 384 dims) and an
+# extractive answer built from the retrieved passages. If the ONNX runtime cannot
+# load, the app stays up on deterministic hash embeddings. See the README.
+spring:
+  ai:
+    vectorstore:
+      pgvector:
+        dimensions: 384
+
+docmind:
+  mode: fallback
+  embedding-dimensions: 384

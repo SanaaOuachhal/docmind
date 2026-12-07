@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --color-paper: #f3efe6;
+  --color-paper-deep: #e6dece;
+  --color-ink: #16202a;
+  --color-ink-soft: #4d5d6c;
+  --color-sidebar: #101820;
+  --color-sidebar-raised: #1a2632;
+  --color-line: #e4dccf;
+  --color-accent: #d86a32;
+  --color-accent-deep: #b4531e;
+  --color-sage: #246b56;
+  --color-sea: #1e4d6b;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(216, 106, 50, 0.14), transparent 55%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: blink 1.05s steps(1) infinite;
+}
+
+::selection {
+  background: rgba(216, 106, 50, 0.28);
+}

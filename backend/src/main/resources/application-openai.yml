@@ -1,0 +1,24 @@
+# OpenAI-compatible chat and embeddings. Spring AI appends /v1/... to the base URL,
+# so OPENAI_BASE_URL should be the server root (https://api.openai.com), not a /v1 path.
+spring:
+  ai:
+    model:
+      chat: openai
+      embedding: openai
+    openai:
+      api-key: ${OPENAI_API_KEY:not-set}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.1
+      embedding:
+        options:
+          model: ${OPENAI_EMBED_MODEL:text-embedding-3-small}
+    vectorstore:
+      pgvector:
+        dimensions: ${OPENAI_EMBEDDING_DIMENSIONS:1536}
+
+docmind:
+  mode: openai
+  embedding-dimensions: ${OPENAI_EMBEDDING_DIMENSIONS:1536}
